@@ -1,0 +1,128 @@
+<!--ARCHIVO transactions.html - HISTORIAL DE TRANSACCIONES DEL USUARIO-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+     <!-- 
+     Título de la pestaña del navegador. Ayuda a identificar claramente la sección.
+     -->
+    <title>Transacciones | Alke Wallet</title>
+
+     <!-- BOOTSTRAP CSS -->
+    
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+     <!-- CSS PROPIO -->
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+     <!-- NAVBAR -->
+    
+     <!-- 
+     Barra superior con opción para volver al menú principal.
+     -->
+    <nav class="navbar navbar-dark bg-success px-4">
+        <a href="menu.html" class="navbar-brand">
+            ← Volver al menú
+        </a>
+
+        <span class="text-white fw-semibold">
+            Historial de transacciones
+        </span>
+    </nav>
+
+     <!-- CONTENIDO PRINCIPAL -->
+    
+    <main class="container mt-5">
+
+         <!-- 
+         Título principal de la página.
+         -->
+        <h2 class="text-center mb-4">
+            Movimientos de tu cuenta
+        </h2>
+
+         <!-- TABLA DE TRANSACCIONES -->
+        
+         <!-- 
+         Usamos una tabla de Bootstrap para:
+         table: estructura básica
+         table-striped: filas alternadas
+         table-hover: efecto al pasar el mouse
+         -->
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+
+                 <!-- ENCABEZADO DE LA TABLA -->
+                <thead class="table-success">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Detalle</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+
+                 <!-- 
+                 CUERPO DE LA TABLA
+                 El contenido se insertará dinámicamente desde JavaScript usando este <tbody>.
+                 -->
+                <tbody id="transactionsTable">
+
+                     <!-- 
+                     Aquí JavaScript agregará filas <tr> según las transacciones guardadas en localStorage.
+                     -->
+                </tbody>
+
+            </table>
+        </div>
+
+         <!-- 
+         Mensaje que se mostrará si no hay transacciones. Se puede mostrar u ocultar con JavaScript.
+         -->
+        <p
+            id="noTransactions"
+            class="text-center text-muted mt-4"
+            style="display: none;"
+        >
+            Aún no tienes transacciones registradas.
+        </p>
+
+    </main>
+
+     <!-- FOOTER -->
+   
+    <footer class="text-center mt-5 mb-3">
+        <small>© 2026 Alke Wallet</small>
+    </footer>
+
+     <!-- SCRIPTS -->
+    
+     <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+     <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+     <!-- 
+     auth.js: Verifica que el usuario esté logueado - Evita accesos directos sin login
+     -->
+    <script src="js/auth.js"></script>
+
+     <!-- 
+     wallet.js: Lee las transacciones desde localStorage - Recorre el arreglo
+     - Inserta filas en la tabla
+     -->
+    <script src="js/wallet.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!--ARCHIVO index.html -  PUNTO DE ENTRADA A LA APLICACIÓN-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+     <!-- 
+     El título aparece en la pestaña del navegador. Es importante aunque esta página
+     no sea visible al usuario final.
+     -->
+    <title>Alke Wallet</title>
+
+     <!-- 
+     No cargamos CSS ni Bootstrap aquí porque: Esta página no tiene interfaz visible
+     Solo cumple una función de redirección
+     -->
+</head>
+<body>
+
+     <!--
+     index.html funciona como "puerta de entrada" del proyecto. En aplicaciones reales
+     podría ser una landing page (marketing), pero en este proyecto su función es redirigir al login.
+     -->
+
+    <script>
+         /*
+         window.location.href permite redirigir automáticamente a otra página del proyecto.
+         Usamos esta técnica para : Mantener un punto de entrada único - Simular el comportamiento
+         de una app real - Evitar que el usuario tenga que escribir login.html a mano
+         */
+
+        window.location.href = "login.html";
+    </script>
+
+</body>
+</html>

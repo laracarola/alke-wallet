@@ -1,0 +1,137 @@
+<!--ARCHIVO deposit.html - PANTALLA PARA DEPOSITAR DINERO-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+     <!-- 
+     Título de la pestaña del navegador. Indica claramente en qué sección está el usuario.
+     -->
+    <title>Depositar | Alke Wallet</title>
+    
+     <!-- BOOTSTRAP CSS -->
+   
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    
+     <!-- CSS PROPIO -->
+ 
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+     <!-- NAVBAR -->
+    
+     <!-- 
+     Barra superior de navegación. Permite volver al menú principal.
+     -->
+    <nav class="navbar navbar-dark bg-success px-4">
+        <a href="menu.html" class="navbar-brand">
+            ← Volver al menú
+        </a>
+
+        <span class="text-white fw-semibold">
+            Depositar dinero
+        </span>
+    </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+ 
+    <main class="container mt-5">
+
+         <!-- 
+         Título principal de la página.
+         -->
+        <h2 class="text-center mb-4">
+            Depositar dinero en tu billetera
+        </h2>
+
+         <!-- 
+         Usamos el sistema de grid para centrar el formulario.
+         -->
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                 <!-- FORMULARIO DE DEPÓSITO -->
+               
+                 <!-- 
+                 id="depositForm": JavaScript lo usará para capturar el submit.
+                 -->
+                <form id="depositForm" class="bg-white p-4 rounded shadow">
+
+                     <!-- 
+                     CAMPO MONTO A DEPOSITAR
+                     -->
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">
+                            Monto a depositar
+                        </label>
+
+                         <!-- 
+                         type="number": Solo permite números
+                         min="1": Evita montos negativos o cero
+                         -->
+                        <input
+                            type="number"
+                            id="amount"
+                            class="form-control"
+                            placeholder="Ej: 10000"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                     <!-- 
+                     BOTÓN DE ENVÍO 
+                     type="submit" dispara el evento submit.
+                     -->
+                    <button type="submit" class="btn btn-success w-100">
+                        Confirmar depósito
+                    </button>
+
+                </form>
+
+                 <!-- 
+                 MENSAJE INFORMATIVO: Ayuda al usuario a entender qué ocurre.
+                 -->
+                <p class="text-center mt-3 text-muted" style="font-size: 0.9rem;">
+                    El saldo se actualizará automáticamente.
+                </p>
+
+            </div>
+        </div>
+
+    </main>
+
+     <!-- FOOTER -->
+    
+    <footer class="text-center mt-5 mb-3">
+        <small>© 2026 Alke Wallet</small>
+    </footer>
+
+     <!-- SCRIPTS -->
+    
+
+     <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+     <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+     <!-- 
+     auth.js: Verifica si el usuario está logueado - Evita accesos no autorizados
+     -->
+    <script src="js/auth.js"></script>
+
+     <!-- 
+     wallet.js: Maneja el saldo - Registra la transacción de tipo "depósito" - Guarda datos en localStorage
+     -->
+    <script src="js/wallet.js"></script>
+
+</body>
+</html>

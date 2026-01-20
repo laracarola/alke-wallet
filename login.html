@@ -1,0 +1,147 @@
+<!--ARCHIVO login.html - PANTALLA DE INICIO DE SESIÓN (login simulado)-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+     <!-- 
+     Título de la página. Aparece en la pestaña del navegador.
+     -->
+    <title>Login | Alke Wallet</title>
+
+     <!-- 
+     Bootstrap CSS: Se utiliza para acelerar el diseño, lograr responsividad
+     y usar componentes visuales listos (formularios, grids, etc.).
+     -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+     <!-- 
+     CSS propio del proyecto. Aquí se definen colores, tipografía y estilos generales.
+     Bootstrap se carga antes para poder sobrescribir estilos si es necesario.
+     -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+     <!-- 
+     HEADER: Contiene el nombre de la aplicación.
+     Usamos clases de Bootstrap para centrado y espaciado.
+     -->
+    <header class="text-center py-4">
+        <h1>Alke Wallet</h1>
+        <p>Accede a tu billetera digital</p>
+    </header>
+
+     <!-- 
+     MAIN: Contenedor principal del contenido de la página.
+     Bootstrap usa el sistema de grid para centrar el formulario.
+     -->
+    <main class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                 <!-- 
+                 FORMULARIO DE LOGIN
+                 id="loginForm" es fundamental: JavaScript lo usa para capturar el evento submit.
+                 No usamos action ni method porque: no hay backend real, todo se maneja con JS.
+                 -->
+                <form id="loginForm" class="bg-white p-4 rounded shadow">
+
+                    <h3 class="text-center mb-4">Iniciar sesión</h3>
+
+                     <!-- 
+                     CAMPO EMAIL
+                     type="email": Obliga a ingresar un formato válido de correo.
+                     required: Evita que el formulario se envíe vacío (dato obligatorio).
+                     -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            Correo electrónico
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="usuario@alkewallet.com"
+                            required
+                        >
+                    </div>
+
+                     <!-- 
+                     CAMPO CONTRASEÑA
+                     type="password": Oculta los caracteres por seguridad.
+                     -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            Contraseña
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="••••••"
+                            required
+                        >
+                    </div>
+
+                     <!-- 
+                     BOTÓN DE ENVÍO
+                     type="submit": Dispara el evento submit del formulario.
+                     Bootstrap se encarga del estilo visual.
+                     -->
+                    <button type="submit" class="btn btn-success w-100">
+                        Ingresar
+                    </button>
+
+                     <!-- 
+                     NOTA PARA PRUEBAS (opcional pero útil para aprendizaje)
+                     Credenciales válidas: Email: usuario@alkewallet.com
+                     Password: 123456
+                    -->
+                    <p class="text-center mt-3 text-muted" style="font-size: 0.9rem;">
+                        Usuario de prueba: usuario@alkewallet.com<br>
+                        Contraseña: 123456
+                    </p>
+
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+
+     <!-- 
+     FOOTER: Información simple de cierre.
+     -->
+    <footer class="text-center mt-5 mb-3">
+        <small>© 2026 Alke Wallet</small>
+    </footer>
+
+     <!-- SCRIPTS -->
+    
+     <!-- 
+     jQuery: Se carga antes que cualquier script que lo use. Aunque en login no se use directamente,
+     se mantiene consistencia con el resto del proyecto.
+     -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+     <!-- 
+     Bootstrap JS: Necesario para componentes interactivos (modales, navbar, etc.).
+     -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+     <!-- 
+     auth.js: Archivo JavaScript propio del proyecto.
+     Contiene: Validación del login - Uso de localStorage - Redirección al menú
+     -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
